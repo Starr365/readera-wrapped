@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   COLOUR SYSTEM: every colour in the app is defined in this file, in 3 layers.
+   1. PRIMITIVES  raw palette values. Never used directly by components.
+   2. SEMANTIC    what a colour is FOR (canvas, ink, accent...). Light and dark
+                  modes redefine these. Components only ever use these names.
+   3. MAPPING     exposes the semantic tokens to Tailwind as utilities
+                  (bg-canvas, text-ink, border-line, from-wrap-1-a ...).
+   To re-theme the app, edit layers 1 and 2 only.
+   ========================================================================== */
+
+/* ---- 1. PRIMITIVES: Midnight Library palette -------------------------- */
+:root {
+  --navy-950: #0a141c;  --navy-900: #0e1a24;  --navy-800: #16293a;
+  --navy-700: #1d3448;  --navy-600: #2c4a63;  --navy-400: #6c8aa3;
+  --cream-50: #fffbf3;  --cream-100: #f7f1e6; --cream-200: #f4ebdd;
+  --cream-300: #e6d9c2; --cream-400: #cdbe9f;
+  --gold-300: #f7d68a;  --gold-400: #f2b84b;  --gold-600: #c9871a;  --gold-700: #94600f;
+  --teal-300: #8be0d0;  --teal-400: #3fb8a5;  --teal-700: #1f7f70;  --teal-900: #11524a;
+  --rose-300: #f0a0b2;  --rose-400: #e5738a;  --rose-600: #b8456a;  --rose-900: #7a2442;
+  --violet-400: #8b5cf6; --violet-600: #5b34c9; --violet-800: #3d2699;
+  --slate-300: #b9c7d3; --slate-700: #54483a;
+  --red-500: #d6452f;   --red-300: #ff9b87;
+  --white: #ffffff;
+}
+
+/* ---- 2. SEMANTIC: light mode (default) -------------------------------- */
+:root {
+  --canvas: var(--cream-100);       /* page background */
+  --surface: var(--cream-50);       /* cards, sheets, tab bar */
+  --surface-2: var(--cream-200);    /* chips, inputs, quiet fills */
+  --ink: var(--navy-900);           /* main text */
+  --ink-muted: #5b6a77;             /* secondary text */
+  --line: var(--cream-300);         /* hairlines and borders */
+  --accent: var(--gold-400);        /* primary buttons, progress */
+  --accent-ink: var(--navy-900);    /* text on accent */
+  --accent-text: var(--gold-700);   /* accent used as text on canvas */
+  --brand: var(--violet-600);       /* signature moments only */
+  --danger: var(--red-500);
+  --overlay: rgb(10 20 28 / 0.55);
+  --elev: 0 8px 26px rgb(14 26 36 / 0.1);
+
+  --hero-a: var(--navy-800);  --hero-b: #23506a;  --hero-ink: var(--cream-200);
+
+  --status-reading-bg: #cdebe5;   --status-reading-fg: var(--teal-900);
+  --status-finished-bg: #f9e2b0;  --status-finished-fg: #5a3a00;
+  --status-want-bg: #f6d3db;      --status-want-fg: var(--rose-900);
+  --status-dropped-bg: #e3dccd;   --status-dropped-fg: var(--slate-700);
+  --status-opened-bg: var(--surface-2); --status-opened-fg: var(--ink-muted);
+}
+
+/* ---- 2b. SEMANTIC: dark mode ------------------------------------------ */
+.dark {
+  --canvas: var(--navy-900);
+  --surface: var(--navy-800);
+  --surface-2: var(--navy-700);
+  --ink: var(--cream-200);
+  --ink-muted: #9fb0bf;
+  --line: var(--navy-700);
+  --accent: var(--gold-400);
+  --accent-ink: var(--navy-900);
+  --accent-text: var(--gold-400);
+  --brand: var(--violet-400);
+  --danger: var(--red-300);
+  --overlay: rgb(4 10 16 / 0.7);
+  --elev: 0 8px 26px rgb(0 0 0 / 0.35);
+
+  --hero-a: var(--navy-700);  --hero-b: #2a6075;
+
+  --status-reading-bg: #1c4a47;   --status-reading-fg: var(--teal-300);
+  --status-finished-bg: #4a3a12;  --status-finished-fg: var(--gold-400);
+  --status-want-bg: #4d2430;      --status-want-fg: var(--rose-300);
+  --status-dropped-bg: var(--navy-600); --status-dropped-fg: var(--slate-300);
+}
+
+/* ---- 2c. SEMANTIC: generated book covers and Wrapped slides ----------- */
+:root {
+  /* generated covers (used when no real cover exists): 6 gradient pairs */
+  --cover-1-a: #5b34c9; --cover-1-b: #2a1a73;
+  --cover-2-a: #1f7f70; --cover-2-b: #0d3a35;
+  --cover-3-a: #b8456a; --cover-3-b: #5a1d35;
+  --cover-4-a: #c9871a; --cover-4-b: #5a3a00;
+  --cover-5-a: #2c4a63; --cover-5-b: #0e1a24;
+  --cover-6-a: #4e6b85; --cover-6-b: #16293a;
+
+  /* Wrapped: immersive full-screen slides, identical in light and dark */
+  --wrap-on-dark: var(--cream-200);
+  --wrap-on-light: var(--navy-900);
+  --wrap-1-a: var(--navy-950);  --wrap-1-b: #1f4a5c;
+  --wrap-2-a: var(--gold-400);  --wrap-2-b: #e08a2e;
+  --wrap-3-a: var(--teal-400);  --wrap-3-b: #1f8f7e;
+  --wrap-4-a: var(--rose-400);  --wrap-4-b: #c2527a;
+  --wrap-5-a: var(--violet-600); --wrap-5-b: var(--violet-800);
+  --wrap-6-a: var(--navy-900);  --wrap-6-b: var(--navy-600);
+  --wrap-7-a: var(--cream-200); --wrap-7-b: var(--gold-300);
+  --wrap-8-a: var(--violet-600); --wrap-8-b: var(--rose-600);
+  --wrap-9-a: var(--teal-700);  --wrap-9-b: var(--navy-800);
+  --wrap-10-a: var(--navy-950); --wrap-10-b: var(--violet-600);
+  --wrap-11-a: var(--gold-400); --wrap-11-b: var(--cream-200);
+  --wrap-12-a: var(--navy-800); --wrap-12-b: var(--teal-700);
+  --wrap-13-a: var(--gold-400); --wrap-13-b: var(--rose-400);
+}
+
+/* ---- 3. MAPPING: semantic tokens become Tailwind utilities ------------- */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-brand: var(--brand);
+  --color-danger: var(--danger);
+  --color-overlay: var(--overlay);
+  --color-hero-a: var(--hero-a);
+  --color-hero-b: var(--hero-b);
+  --color-hero-ink: var(--hero-ink);
+  --color-status-reading: var(--status-reading-bg);
+  --color-status-reading-fg: var(--status-reading-fg);
+  --color-status-finished: var(--status-finished-bg);
+  --color-status-finished-fg: var(--status-finished-fg);
+  --color-status-want: var(--status-want-bg);
+  --color-status-want-fg: var(--status-want-fg);
+  --color-status-dropped: var(--status-dropped-bg);
+  --color-status-dropped-fg: var(--status-dropped-fg);
+  --color-status-opened: var(--status-opened-bg);
+  --color-status-opened-fg: var(--status-opened-fg);
+  --color-wrap-on-dark: var(--wrap-on-dark);
+  --color-wrap-on-light: var(--wrap-on-light);
+  --shadow-card: var(--elev);
+  --font-display: "Newsreader", Georgia, serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+}
+@theme inline {
+  --color-cover-1-a: var(--cover-1-a); --color-cover-1-b: var(--cover-1-b);
+  --color-cover-2-a: var(--cover-2-a); --color-cover-2-b: var(--cover-2-b);
+  --color-cover-3-a: var(--cover-3-a); --color-cover-3-b: var(--cover-3-b);
+  --color-cover-4-a: var(--cover-4-a); --color-cover-4-b: var(--cover-4-b);
+  --color-cover-5-a: var(--cover-5-a); --color-cover-5-b: var(--cover-5-b);
+  --color-cover-6-a: var(--cover-6-a); --color-cover-6-b: var(--cover-6-b);
+  --color-wrap-1-a: var(--wrap-1-a);   --color-wrap-1-b: var(--wrap-1-b);
+  --color-wrap-2-a: var(--wrap-2-a);   --color-wrap-2-b: var(--wrap-2-b);
+  --color-wrap-3-a: var(--wrap-3-a);   --color-wrap-3-b: var(--wrap-3-b);
+  --color-wrap-4-a: var(--wrap-4-a);   --color-wrap-4-b: var(--wrap-4-b);
+  --color-wrap-5-a: var(--wrap-5-a);   --color-wrap-5-b: var(--wrap-5-b);
+  --color-wrap-6-a: var(--wrap-6-a);   --color-wrap-6-b: var(--wrap-6-b);
+  --color-wrap-7-a: var(--wrap-7-a);   --color-wrap-7-b: var(--wrap-7-b);
+  --color-wrap-8-a: var(--wrap-8-a);   --color-wrap-8-b: var(--wrap-8-b);
+  --color-wrap-9-a: var(--wrap-9-a);   --color-wrap-9-b: var(--wrap-9-b);
+  --color-wrap-10-a: var(--wrap-10-a); --color-wrap-10-b: var(--wrap-10-b);
+  --color-wrap-11-a: var(--wrap-11-a); --color-wrap-11-b: var(--wrap-11-b);
+  --color-wrap-12-a: var(--wrap-12-a); --color-wrap-12-b: var(--wrap-12-b);
+  --color-wrap-13-a: var(--wrap-13-a); --color-wrap-13-b: var(--wrap-13-b);
+}
+
+/* ---- Motion: used sparingly (sheets, charts, Wrapped) ------------------- */
+@theme {
+  --animate-sheet: sheet 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-fade: fade 0.25s ease both;
+  --animate-pop: pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-grow: grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-growx: growx 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-drift: drift 9s ease-in-out infinite;
+  --animate-toast: toast 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-seg: seg 6.5s linear forwards;
+}
+@keyframes sheet { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes growx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(22px, -26px); } }
+@keyframes toast { from { transform: translateY(-24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes seg { from { width: 0; } to { width: 100%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---- Base --------------------------------------------------------------- */
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
